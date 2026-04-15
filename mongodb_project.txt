@@ -1,9 +1,18 @@
+1.Find all the topics and tasks which are thought in the month of October
+
+ANS:-
+
+INPUT:-
+
 db.tasks.find({
   date: {
     $gte: new Date("2020-10-01"),
     $lte: new Date("2020-10-31")
   }
 })
+
+OUTPUT:-
+
 {
   _id: ObjectId('69ddceae33376b98112d214c'),
   topic: 'MongoDB',
@@ -31,12 +40,21 @@ db.tasks.find({
 }
 
 
+2.Find all the company drives which appeared between 15 oct-2020 and 31-oct-2020
+
+ANS:-
+
+INPUT:-
+
 db.company_drives.find({
   date: {
     $gte: new Date("2020-10-15"),
     $lte: new Date("2020-10-31")
   }
 })
+
+OUTPUT:-
+
 {
   _id: ObjectId('69ddd0dd33376b98112d215c'),
   company: 'Amazon',
@@ -54,6 +72,12 @@ db.company_drives.find({
   ]
 }
 
+
+3.Find all the company drives and students who are appeared for the placement.
+
+ANS:-
+
+INPUT:-
 
 db.company_drives.aggregate([
   {
@@ -65,6 +89,9 @@ db.company_drives.aggregate([
     }
   }
 ])
+
+OUTPUT:-
+
 {
   _id: ObjectId('69ddd0dd33376b98112d215c'),
   company: 'Amazon',
@@ -85,6 +112,12 @@ db.company_drives.aggregate([
 }
 
 
+4.Find the number of problems solved by the user in codekata
+
+ANS:-
+
+INPUT:-
+
 db.codekata.aggregate([
   {
     $group: {
@@ -93,6 +126,9 @@ db.codekata.aggregate([
     }
   }
 ])
+
+OUTPUT:-
+
 {
   _id: ObjectId('69ddc7e133376b98112d2141'),
   totalSolved: 70
@@ -119,11 +155,20 @@ db.codekata.aggregate([
 }
 
 
+5.Find all the mentors with who has the mentee's count more than 15
+
+ANS:-
+
+INPUT:-
+
 db.mentors.find({
   $expr: {
     $gt: [{ $size: "$mentees" }, 15]
   }
 })
+
+OUTPUT:-
+
 {
   _id: ObjectId('69ddddb78bd1d3b174345a85'),
   name: 'John',
@@ -147,6 +192,11 @@ db.mentors.find({
   ]
 }
 
+6.Find the number of users who are absent and task is not submitted  between 15 oct-2020 and 31-oct-2020
+
+ANS:-
+
+INPUT:-
 
 db.attendance.aggregate([
   {
@@ -179,6 +229,9 @@ db.attendance.aggregate([
     }
   }
 ])
+
+OUTPUT:-
+
 {
   _id: ObjectId('69ddc7b933376b98112d213d'),
   count: 1
