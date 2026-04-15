@@ -1,0 +1,185 @@
+db.tasks.find({
+  date: {
+    $gte: new Date("2020-10-01"),
+    $lte: new Date("2020-10-31")
+  }
+})
+{
+  _id: ObjectId('69ddceae33376b98112d214c'),
+  topic: 'MongoDB',
+  task: 'Aggregation Task',
+  date: 2020-10-10T00:00:00.000Z
+}
+{
+  _id: ObjectId('69ddcef633376b98112d214e'),
+  topic: 'ReactJS',
+  task: 'Aggregation Task',
+  date: 2020-10-16T00:00:00.000Z
+}
+{
+  _id: ObjectId('69ddcef633376b98112d214f'),
+  topic: 'PYTHON',
+  task: 'API Task',
+  date: 2020-10-18T00:00:00.000Z
+}{
+  _id: ObjectId('69dddf778bd1d3b174345a86'),
+  userId: ObjectId('69ddc7b933376b98112d213d'),
+  topic: 'MongoDB',
+  task: 'Aggregation Task',
+  submitted: false,
+  date: 2020-10-20T00:00:00.000Z
+}
+
+
+db.company_drives.find({
+  date: {
+    $gte: new Date("2020-10-15"),
+    $lte: new Date("2020-10-31")
+  }
+})
+{
+  _id: ObjectId('69ddd0dd33376b98112d215c'),
+  company: 'Amazon',
+  date: 2020-10-20T00:00:00.000Z,
+  studentsAppeared: [
+    ObjectId('69ddc7b933376b98112d213d')
+  ]
+}
+{
+  _id: ObjectId('69ddd0dd33376b98112d215d'),
+  company: 'Face Book',
+  date: 2020-10-20T00:00:00.000Z,
+  studentsAppeared: [
+    ObjectId('69ddc7b933376b98112d213d')
+  ]
+}
+
+
+db.company_drives.aggregate([
+  {
+    $lookup: {
+      from: "users",
+      localField: "students",
+      foreignField: "_id",
+      as: "student_details"
+    }
+  }
+])
+{
+  _id: ObjectId('69ddd0dd33376b98112d215c'),
+  company: 'Amazon',
+  date: 2020-10-20T00:00:00.000Z,
+  studentsAppeared: [
+    ObjectId('69ddc7b933376b98112d213d')
+  ],
+  student_details: []
+}
+{
+  _id: ObjectId('69ddd0dd33376b98112d215d'),
+  company: 'Face Book',
+  date: 2020-10-20T00:00:00.000Z,
+  studentsAppeared: [
+    ObjectId('69ddc7b933376b98112d213d')
+  ],
+  student_details: []
+}
+
+
+db.codekata.aggregate([
+  {
+    $group: {
+      _id: "$userId",
+      totalSolved: { $sum: "$problemsSolved" }
+    }
+  }
+])
+{
+  _id: ObjectId('69ddc7e133376b98112d2141'),
+  totalSolved: 70
+}
+{
+  _id: ObjectId('69ddc7b933376b98112d213d'),
+  totalSolved: 50
+}
+{
+  _id: ObjectId('69ddc7d133376b98112d213f'),
+  totalSolved: 80
+}
+{
+  _id: ObjectId('69ddc7fe33376b98112d2145'),
+  totalSolved: 40
+}
+{
+  _id: ObjectId('69ddc80b33376b98112d2147'),
+  totalSolved: 650
+}
+{
+  _id: ObjectId('69ddc7f033376b98112d2143'),
+  totalSolved: 90
+}
+
+
+db.mentors.find({
+  $expr: {
+    $gt: [{ $size: "$mentees" }, 15]
+  }
+})
+{
+  _id: ObjectId('69ddddb78bd1d3b174345a85'),
+  name: 'John',
+  mentees: [
+    ObjectId('69ddc7b933376b98112d213d'),
+    ObjectId('69ddc7d133376b98112d213f'),
+    ObjectId('69ddc7e133376b98112d2141'),
+    ObjectId('69ddc7f033376b98112d2143'),
+    ObjectId('69ddc7fe33376b98112d2145'),
+    ObjectId('69ddc80b33376b98112d2147'),
+    ObjectId('69ddd33633376b98112d2161'),
+    ObjectId('69ddd34533376b98112d2163'),
+    ObjectId('69ddd35133376b98112d2165'),
+    ObjectId('69ddd36033376b98112d2167'),
+    ObjectId('69ddd38d33376b98112d216b'),
+    ObjectId('69ddd3bd33376b98112d216d'),
+    ObjectId('69ddd3da33376b98112d216f'),
+    ObjectId('69ddd3ef33376b98112d2171'),
+    ObjectId('69ddd54333376b98112d2174'),
+    ObjectId('69ddd37233376b98112d2169')
+  ]
+}
+
+
+db.attendance.aggregate([
+  {
+    $match: {
+      date: {
+        $gte: new Date("2020-10-15"),
+        $lte: new Date("2020-10-31")
+      },
+      status: "absent"
+    }
+  },
+  {
+    $lookup: {
+      from: "tasks",
+      localField: "userId",
+      foreignField: "userId",
+      as: "taskInfo"
+    }
+  },
+  { $unwind: "$taskInfo" },
+  {
+    $match: {
+      "taskInfo.submitted": false
+    }
+  },
+  {
+    $group: {
+      _id: "$userId",
+      count: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: ObjectId('69ddc7b933376b98112d213d'),
+  count: 1
+}
